@@ -143,7 +143,10 @@ trait Orm
                     $this->dbType.':dbname='.$this->database.($this->server ? ';host='.$this->server : '').($this->port ? ';port='.$this->port : '').';charset=utf8'.$dbSettings,
                     $this->dbLogin,
                     $this->dbPass,
-                    [\PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES \'utf8mb4\'', \PDO::ATTR_PERSISTENT => (bool) \Ease\Shared::cfg('DB_PERSISTENT', true)],
+                    [
+                        (defined('Pdo\Mysql::ATTR_INIT_COMMAND') ? \Pdo\Mysql::ATTR_INIT_COMMAND : \PDO::MYSQL_ATTR_INIT_COMMAND) => 'SET NAMES \'utf8mb4\'',
+                        \PDO::ATTR_PERSISTENT => (bool) \Ease\Shared::cfg('DB_PERSISTENT', true),
+                    ],
                 );
 
                 break;

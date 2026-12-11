@@ -55,7 +55,7 @@ class DebuggerTest extends \PHPUnit\Framework\TestCase
         // Get mock, without the constructor being called
         $mock = $this->getMockBuilder($classname)
             ->disableOriginalConstructor()
-            ->getMockForAbstractClass();
+            ->getMock();
         $pdo = new \Ease\SQL\PDO();
         $mock->__construct($this->query, 'pdo test');
         $this->assertIsObject($pdo);

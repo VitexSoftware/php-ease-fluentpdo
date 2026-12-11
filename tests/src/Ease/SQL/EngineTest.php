@@ -59,11 +59,9 @@ class EngineTest extends TestCase
     {
         $classname = \get_class($this->object);
 
-        // Get mock, without the constructor being called
-        $mock = $this->getMockBuilder($classname)
-            ->disableOriginalConstructor()
-            ->getMockForAbstractClass();
-        $mock->__construct(null, ['debug' => true]);
+        // Instantiate directly: a mock with a disabled constructor never runs
+        // the real Engine constructor when __construct() is called on it.
+        $mock = new $classname(null, ['debug' => true]);
         $mock->__construct(1, ['autoload' => true, 'myTable' => 'test']);
         $this->assertEquals('a', $mock->getDataValue('value'));
         $mock->__construct(['name' => 'bar'], ['autoload' => true, 'myTable' => 'test']);
